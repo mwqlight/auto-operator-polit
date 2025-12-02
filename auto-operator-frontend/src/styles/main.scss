@@ -1,0 +1,208 @@
+@import './variables.scss';
+@import './quasar-variables.sass';
+
+// 全局重置样式
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background-color: $dark-bg;
+  color: $text-primary;
+  font-size: $font-size-md;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+// 滚动条样式
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  
+  &:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+}
+
+// 通用卡片样式
+.glass-card {
+  background: $dark-card;
+  backdrop-filter: blur(10px);
+  border-radius: $border-radius-lg;
+  border: 1px solid $dark-border;
+  box-shadow: $shadow-dark;
+  padding: $spacing-lg;
+  transition: $transition-normal;
+  
+  &:hover {
+    box-shadow: $shadow-glow;
+    transform: translateY(-2px);
+  }
+}
+
+// 通用按钮样式
+.cyber-button {
+  background: $gradient-primary;
+  border: none;
+  border-radius: $border-radius-md;
+  color: $text-primary;
+  cursor: pointer;
+  font-weight: 500;
+  padding: $spacing-sm $spacing-md;
+  position: relative;
+  transition: $transition-fast;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: $transition-slow;
+  }
+  
+  &:hover::before {
+    left: 100%;
+  }
+  
+  &:hover {
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+  }
+}
+
+// 标题样式
+.cyber-title {
+  font-size: $font-size-xl;
+  font-weight: 600;
+  margin-bottom: $spacing-md;
+  position: relative;
+  padding-left: $spacing-md;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 70%;
+    background: $secondary;
+    border-radius: 2px;
+  }
+}
+
+// 数据面板样式
+.data-panel {
+  background: $gradient-card;
+  border-radius: $border-radius-lg;
+  border: 1px solid $dark-border;
+  padding: $spacing-md;
+  position: relative;
+  overflow: hidden;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, $secondary, transparent);
+    animation: scan 3s linear infinite;
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+// 状态指示器
+.status-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: $spacing-sm;
+  
+  &.online {
+    background-color: $positive;
+    box-shadow: 0 0 8px $positive;
+    animation: pulse 2s infinite;
+  }
+  
+  &.offline {
+    background-color: $negative;
+  }
+  
+  &.warning {
+    background-color: $warning;
+    box-shadow: 0 0 8px $warning;
+    animation: pulse 2s infinite;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(33, 186, 69, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(33, 186, 69, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(33, 186, 69, 0);
+  }
+}
+
+// 加载动画
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  
+  .loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-top: 3px solid $secondary;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+// 响应式布局
+@media (max-width: 768px) {
+  .glass-card {
+    padding: $spacing-md;
+  }
+  
+  .cyber-title {
+    font-size: $font-size-lg;
+  }
+}

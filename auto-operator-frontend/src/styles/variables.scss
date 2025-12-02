@@ -1,0 +1,63 @@
+// 主题色彩
+$primary: #0a0e2a;
+$secondary: #00f3ff;
+$accent: #ff5252;
+$positive: #21ba45;
+$negative: #c10015;
+$info: #31ccec;
+$warning: #f2c037;
+
+// 背景色
+$dark-bg: #0a0e2a;
+$dark-page: #050714;
+$dark-card: rgba(255, 255, 255, 0.05);
+$dark-border: rgba(255, 255, 255, 0.1);
+
+// 文字颜色
+$text-primary: #ffffff;
+$text-secondary: rgba(255, 255, 255, 0.7);
+$text-disabled: rgba(255, 255, 255, 0.5);
+
+// 渐变色
+$gradient-primary: linear-gradient(135deg, #0a0e2a 0%, #00f3ff 100%);
+$gradient-card: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+
+// 阴影
+$shadow-dark: 0 8px 16px rgba(0, 0, 0, 0.3);
+$shadow-light: 0 2px 8px rgba(0, 0, 0, 0.1);
+$shadow-glow: 0 0 20px rgba(0, 243, 255, 0.3);
+
+// 圆角
+$border-radius-sm: 4px;
+$border-radius-md: 8px;
+$border-radius-lg: 12px;
+$border-radius-xl: 16px;
+
+// 间距
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+
+// 字体大小
+$font-size-xs: 12px;
+$font-size-sm: 14px;
+$font-size-md: 16px;
+$font-size-lg: 18px;
+$font-size-xl: 20px;
+$font-size-xxl: 24px;
+
+// 过渡动画
+$transition-fast: 0.15s ease;
+$transition-normal: 0.3s ease;
+$transition-slow: 0.5s ease;
+
+// Z-index层级
+$z-dropdown: 1000;
+$z-sticky: 1020;
+$z-fixed: 1030;
+$z-modal-backdrop: 1040;
+$z-modal: 1050;
+$z-popover: 1060;
+$z-tooltip: 1070;
